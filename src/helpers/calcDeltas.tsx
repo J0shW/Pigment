@@ -58,7 +58,7 @@ const startCalculation = async (colors: Array<Color>) => {
                 return found && found.productline === productline.productline;
             });
             lineColors = lineColors.slice(0, 5);
-            color1.matches = [...color1.matches, ...lineColors];
+            color1.matches = [...(color1.matches ?? []), ...lineColors];
         });
 
         // Sort final matches
