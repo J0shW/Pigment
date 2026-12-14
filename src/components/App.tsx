@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import * as firebase from 'firebase/app';
-import 'firebase/analytics';
+import { initializeApp } from 'firebase/app';
+import { getAnalytics, logEvent, type Analytics } from 'firebase/analytics';
 import { getDeltaE } from '../helpers/calcDeltas';
 import { Dimmer, Loader, Icon } from 'semantic-ui-react';
 
@@ -20,8 +20,7 @@ import {
 
 import '../styles/App.css';
 
-// Initialize Firebase and Analytics
-require('dotenv').config();
+// Initialize Firebase and Analytics (react-scripts reads REACT_APP_* from .env)
 const firebaseConfig = {
     apiKey: process.env.REACT_APP_API_KEY!,
     authDomain: process.env.REACT_APP_AUTH_DOMAIN!,
@@ -32,8 +31,15 @@ const firebaseConfig = {
     appId: process.env.REACT_APP_APP_ID!,
     measurementId: process.env.REACT_APP_MEASUREMENT_ID!,
 };
-firebase.initializeApp(firebaseConfig);
-const analytics = firebase.analytics();
+// Analytics is optional: without its settings (or if it fails) the app still works.
+let analytics: Analytics | undefined;
+if (firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId) {
+    try {
+        analytics = getAnalytics(initializeApp(firebaseConfig));
+    } catch (error) {
+        console.warn('Analytics unavailable', error);
+    }
+}
 
 // const colorDataVersion: number = 1;
 
@@ -87,7 +93,7 @@ const App: React.FC = () => {
     const onSearchSubmit: SearchSubmit = color => {
         // Track Search Submit
         if (process.env.NODE_ENV === 'production') {
-            analytics.logEvent('search_submit', { colorid: color.id, colorname: color.name });
+            if (analytics) logEvent(analytics, 'search_submit', { colorid: color.id, colorname: color.name });
         }
 
         setCurrentColor(color);

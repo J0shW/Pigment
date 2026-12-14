@@ -5,23 +5,22 @@
     "homepage": "http://j0shW.github.io",
     "dependencies": {
         "@types/color-convert": "^1.9.0",
-        "@types/jest": "24.0.23",
+        "@types/jest": "^29.5.14",
         "@types/lodash": "^4.14.149",
-        "@types/node": "12.12.8",
+        "@types/node": "^22.20.8",
         "@types/react": "16.9.11",
         "@types/react-dom": "16.9.4",
-        "axios": "^0.19.0",
+        "axios": "^1.22.0",
         "color-convert": "^2.0.1",
         "delta-e": "0.0.7",
-        "dotenv": "^8.2.0",
-        "firebase": "^7.5.0",
-        "gh-pages": "^2.1.1",
-        "lodash": "^4.17.15",
+        "firebase": "^12.19.0",
+        "gh-pages": "^6.3.0",
+        "lodash": "^4.18.1",
         "react": "^16.12.0",
         "react-dom": "^16.12.0",
-        "react-scripts": "3.2.0",
+        "react-scripts": "^5.0.1",
         "semantic-ui-react": "^0.88.1",
-        "typescript": "3.7.2"
+        "typescript": "^4.9.5"
     },
     "scripts": {
         "start": "react-scripts start",
@@ -45,5 +44,9 @@
             "last 1 firefox version",
             "last 1 safari version"
         ]
+    },
+    "overrides": {
+        "@grpc/grpc-js": "^1.13.6",
+        "websocket-driver": "^0.8.3"
     }
 }
